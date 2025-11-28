@@ -1,0 +1,32 @@
+# Freelancer CMS .htaccess Configuration
+
+# Enable URL rewriting
+RewriteEngine On
+
+# Set default index file
+DirectoryIndex index.php
+
+# Redirect root to public directory
+RewriteRule ^$ public/index.php [L]
+
+# Allow direct access to public files
+RewriteRule ^public/(.*)$ public/$1 [L]
+
+# Security: Prevent access to sensitive directories
+<Files "*.sql">
+    Order allow,deny
+    Deny from all
+</Files>
+
+<Files "*.log">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Prevent directory listing
+Options -Indexes
+
+# Set proper MIME types
+AddType application/x-httpd-php .php
+AddType text/css .css
+AddType application/javascript .js
